@@ -1,3 +1,5 @@
+//squ_2aa095aef06bd37ac814650326805923c7522e15
+
 package fr.esir.omd.ci;
 
 import javafx.application.Application;

@@ -7,6 +7,11 @@ logs/
 
 # Maven
 target/
+tasks.json
+tasks.pdf
+
+.okhttpcache/
+
 
 # IDE (VSCode / Eclipse / IntelliJ)
 .vscode/
