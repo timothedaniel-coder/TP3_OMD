@@ -1,0 +1,39 @@
+cd ~/OMD/TP3_OMD/TP3_OMD/tpmaven
+mvn clean verify sonar:sonar \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.token=TOKEN \
+  -Dsonar.coverage.jacoco.xmlReportPaths=target/jacoco-report/jacoco.xml
+
+
+tail -n 30 logs/es.log
+
+mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.token=squ_2aa095aef06bd37ac814650326805923c7522e15 \
+  -Dsonar.coverage.jacoco.xmlReportPaths=target/jacoco-report/jacoco.xml
+
+~/sonar/sonarqube-25.12.0.117093/bin/linux-x86-64/sonar.sh stop
+
+Def SONAR:
+
+SonarQube est une plateforme d'analyse statique qui inspecte automatiquement la qualité et la sécurité d'un code source, sans avoir besoin d'exécuter le programme.
+
+Vérifie dans le code:
+
+    Fiabilité : erreurs susceptibles de faire planter l'application en production
+
+    Sécurité : failles exploitables et détection de secrets laissés en dur dans le code.
+
+    Maintenabilité : tout ce qui rend le code difficile à relire ou à faire évoluer. Il calcule aussi la dette technique, c'est-à-dire une estimation du temps nécessaire pour corriger ces défauts.
+
+    Couverture de tests : il récupère les rapports d'outils comme JaCoCo pour afficher précisément quelles lignes de code sont couvertes (ou non) par vos tests unitaires.
+
+La différence avec Checkstyle, PMD et JaCoCo (Partie 6)
+
+Dans la Partie 6, chaque outil produisait son propre rapport HTML isolé sur mon poste, figé à un instant précis. SonarQube va plus loin :
+
+    Tableau de bord unique : tout est regroupé dans une seule interface partagée par toute l'équipe, quel que soit le langage (Java, Python, C++, JS, etc.).
+
+    Historique et suivi Git : il suit l'évolution du projet dans le temps et utilise l'historique Git (git blame) pour savoir exactement quel commit a introduit tel problème.
+
+    Quality Gates (portes de qualité) : en entreprise, SonarQube est intégré dans les pipelines CI/CD. On y définit des seuils (ex. 0 nouvelle vulnérabilité, couverture > 80 % sur le nouveau code) : si une Pull Request ne passe pas la Quality Gate, le merge vers main peut être automatiquement bloqué.
