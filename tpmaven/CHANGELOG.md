@@ -5,6 +5,16 @@ Changelog for timothedaniel-coder TP3_OMD.
 ## Unreleased
 ### No issue
 
+**Partie 8: pipeline**
+
+
+[619bd2e988ebe97](https://github.com/timothedaniel-coder/TP3_OMD/commit/619bd2e988ebe97) Timothé Daniel *2026-12-03 22:35:59*
+
+**Partie 7: SonarQube**
+
+
+[ceabf16ba28427e](https://github.com/timothedaniel-coder/TP3_OMD/commit/ceabf16ba28427e) Timothé Daniel *2026-12-03 21:44:32*
+
 **modif**
 
 
